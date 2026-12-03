@@ -2,7 +2,10 @@ import type { PublicStudentProfile } from "./types";
 
 export function getSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
+  if (explicit) {
+    const clean = explicit.replace(/\/+$/, "");
+    return clean.startsWith("http") ? clean : `https://${clean}`;
+  }
   const vercelUrl = process.env.VERCEL_URL?.trim();
   if (vercelUrl) {
     return vercelUrl.startsWith("http")

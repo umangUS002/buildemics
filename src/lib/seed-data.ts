@@ -458,45 +458,53 @@ export async function seedDatabase(): Promise<void> {
       projects: student.projects,
     });
 
-    await prisma.studentProfile.create({
-      data: {
-        userId: user.id,
-        slug: student.slug,
-        fullName: student.fullName,
-        school: student.school,
-        grade: student.grade,
-        location: student.location,
-        headline: student.headline,
-        bio: student.bio,
-        subjects: student.subjects,
-        skills: student.skills,
-        links: student.links,
-        isBuildemicsResearcher: student.isBuildemicsResearcher,
-        researchProgramCohort: student.researchProgramCohort ?? null,
-        mentorName: student.mentorName ?? null,
-        mentorTopic: student.mentorTopic ?? null,
-        isPublicConsent: true,
-        consentGivenAt: new Date(),
-        showSchool: student.showSchool ?? true,
-        showGrade: true,
-        showEmail: student.showEmail ?? false,
-        showLinks: true,
-        aiExtractionSource: "manual",
-        searchDocument,
-        projects: {
-          create: student.projects.map((p, idx) => ({
-            title: p.title,
-            summary: p.summary,
-            outcomes: p.outcomes ?? null,
-            role: p.role,
-            year: p.year,
-            url: p.url ?? null,
-            tags: p.tags,
-            isBuildemicsProject: Boolean(p.isBuildemicsProject),
-            sortOrder: idx,
-          })),
+    try {
+      await prisma.studentProfile.create({
+        data: {
+          userId: user.id,
+          slug: student.slug,
+          fullName: student.fullName,
+          school: student.school,
+          grade: student.grade,
+          location: student.location,
+          headline: student.headline,
+          bio: student.bio,
+          subjects: student.subjects,
+          skills: student.skills,
+          links: student.links,
+          isBuildemicsResearcher: student.isBuildemicsResearcher,
+          researchProgramCohort: student.researchProgramCohort ?? null,
+          mentorName: student.mentorName ?? null,
+          mentorTopic: student.mentorTopic ?? null,
+          isPublicConsent: true,
+          consentGivenAt: new Date(),
+          showSchool: student.showSchool ?? true,
+          showGrade: true,
+          showEmail: student.showEmail ?? false,
+          showLinks: true,
+          aiExtractionSource: "manual",
+          searchDocument,
+          projects: {
+            create: student.projects.map((p, idx) => ({
+              title: p.title,
+              summary: p.summary,
+              outcomes: p.outcomes ?? null,
+              role: p.role,
+              year: p.year,
+              url: p.url ?? null,
+              tags: p.tags,
+              isBuildemicsProject: Boolean(p.isBuildemicsProject),
+              sortOrder: idx,
+            })),
+          },
         },
-      },
-    });
+      });
+    } catch (err: unknown) {
+      const code =
+        err && typeof err === "object" && "code" in err
+          ? (err as { code?: string }).code
+          : undefined;
+      if (code !== "P2002") throw err;
+    }
   }
 }
