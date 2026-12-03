@@ -1,52 +1,75 @@
 # Buildemics Student Public Directory
 
-A consent-first, LLM-indexable public directory where school students (Grades 6–12) log in, opt in to share their profile, upload a resume (PDF) or project notes/files, and let AI turn them into a structured, editable profile card.
+**Live App:** https://buildemics-ruby.vercel.app  
+**Stack:** React 19 · Next.js 16 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Prisma · PostgreSQL
 
-Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma, and PostgreSQL**.
+A consent-first, LLM-indexable public directory where school students (Grades 6–12) sign in, opt in to share their profile, upload a resume (PDF) or project notes, and let AI structure them into an editable profile card.
+
+---
 
 ## Key Features
 
-- **Auth, Consent & Granular Privacy**: Email/password sign-up & login, Google OAuth 2.0 (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`), plus one-click evaluator demo accounts. Explicit opt-in (*"Show my profile in the Buildemics public directory"*) and per-field toggles (`showSchool`, `showGrade`, `showEmail`, `showLinks`) are enforced strictly at the server serialization boundary across SSR HTML, JSON-LD, Markdown, API, and Open Graph images.
-- **AI Resume & Project Card Studio**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (`GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENAI_API_KEY`, with a deterministic heuristic parser fallback for messy resumes when offline), live side-by-side card preview, and full manual editing before publishing.
-- **Featured Buildemics Researchers**: Alumni who completed a 1-on-1 PhD-mentored programme receive the **Buildemics Researcher** badge and always sort first. Includes an `/admin` panel to toggle researcher badges and mentor metadata.
-- **Hybrid Semantic & Structured Search**: Natural-language search (e.g., `"students who did climate research"`), concept expansion + optional vector embeddings, plus Grade (6–12), Subject, Skill, and Researcher filters.
-- **LLM-Indexable Architecture**:
-  - Server-rendered HTML on `/` and `/students/[slug]` with clean canonical URLs
-  - `schema.org` `Person` + `CreativeWork` + `EducationalOrganization` JSON-LD on every profile, and `CollectionPage` + `ItemList` on `/`
-  - Dynamic `/sitemap.xml` and AI-friendly `/robots.txt` (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`)
-  - `/llms.txt` directory index & `/llms-full.txt` complete Markdown corpus
-  - Per-profile `/students/[slug].md` (plus `Accept: text/markdown` content negotiation via `src/proxy.ts`) and `/students/[slug]/data.json`
-  - Dynamic per-profile Open Graph preview images (`/students/[slug]/opengraph-image`) and Share / Copy AI Citation actions
-  - `/for-ai` inspection page
+- **Auth & Consent (`/login`, `/profile`)**: Email/password sign-up & login, Google OAuth 2.0, and one-click evaluator demo accounts. Explicit opt-in (*"Show my profile in the Buildemics public directory."*) and per-field privacy toggles (`school`, `grade`, `email`, `links`) are enforced server-side.
+- **AI Profile Studio (`/profile`)**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (**Groq** `openai/gpt-oss-120b`, **Gemini**, or **OpenAI**, with a deterministic fallback parser offline), full field editing, and live card preview.
+- **Directory & Semantic Search (`/`, `/students/[slug]`)**: Featured **Buildemics Researchers** carousel and priority sorting, `/admin` badge/mentor controls, natural-language semantic search (`/api/public/search`), and Grade (`6–12`) / Subject / Skill filters.
+- **LLM-Indexable Endpoints (`/for-ai`)**: SSR HTML with `schema.org` `Person`, `CreativeWork`, and `CollectionPage` JSON-LD, `/sitemap.xml`, AI-friendly `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/students/[slug].md` (`Accept: text/markdown`), `/students/[slug]/data.json`, and dynamic Open Graph PNGs (`/students/[slug]/opengraph-image`).
+- **UI & Theme**: Buildemics brand palette, `Inter` + `Outfit` typography, `framer-motion` animations, and Light mode default with Light/Dark toggle.
 
-## Demo Accounts (Pre-Seeded)
+---
 
-- **Demo Student**: `student@buildemics.org` / `Buildemics2026!`
-- **Demo Admin**: `admin@buildemics.org` / `AdminBuildemics2026!`
+## Test Accounts (Pre-Seeded)
 
-## Local Setup
+- **Demo Student:** `student@buildemics.org` / `Buildemics2026!`
+- **Demo Admin:** `admin@buildemics.org` / `AdminBuildemics2026!`
 
-1. Install dependencies:
+---
+
+## Local Setup & Run
+
+1. **Clone & install dependencies:**
    ```bash
-   npm install
+   git clone https://github.com/umangUS002/buildemics.git
+   cd buildemics
+   npm install --legacy-peer-deps
    ```
-2. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `AUTH_SECRET`, and `GROQ_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`):
+   *(On Windows PowerShell, use `npm.cmd` and `npx.cmd` if `.ps1` execution is disabled.)*
+
+2. **Create `.env`:**
    ```bash
    cp .env.example .env
    ```
-3. Push the Prisma schema and seed 10 realistic student profiles:
-   ```bash
-   npx prisma db push
-   npm run db:seed
-   ```
-4. Start the development server:
+   Fill in:
+   - `DATABASE_URL` — PostgreSQL URL (or generate one in step 3)
+   - `AUTH_SECRET` — random 32+ character secret
+   - `NEXT_PUBLIC_SITE_URL` — `http://localhost:3000`
+   - `GROQ_API_KEY` & `GROQ_MODEL="openai/gpt-oss-120b"` *(or `GEMINI_API_KEY` / `OPENAI_API_KEY`)*
+   - *(Optional)* `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` (Redirect URI: `http://localhost:3000/api/auth/google/callback`)
+
+3. **Start PostgreSQL & initialize tables:**
+   - Start a local Postgres instance with Prisma (no Docker required):
+     ```bash
+     npx prisma dev -n buildemics
+     ```
+     Copy the printed `DATABASE_URL` into `.env`.
+   - Push the schema and seed 10 sample student profiles:
+     ```bash
+     npx prisma db push --accept-data-loss
+     npm run db:seed
+     ```
+
+4. **Start the server:**
    ```bash
    npm run dev
    ```
+   *(Or `npm run build && npm run start` for production.)* Open [http://localhost:3000](http://localhost:3000).
 
-## Deploying to Vercel
+---
 
-1. Connect your GitHub repo to Vercel and attach a PostgreSQL database (Neon, Supabase, or Vercel Postgres).
-2. Set `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `GROQ_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`) in Vercel Environment Variables.
-3. Build command: `npm run build` (runs `prisma generate && next build`).
-4. Run `npx prisma db push` once against your production database (the app also auto-seeds the 10 sample student profiles on first boot if the database is empty).
+## Vercel Deployment
+
+1. Provision a PostgreSQL database (e.g. [Neon](https://neon.tech)) and import the GitHub repo in [Vercel](https://vercel.com/new).
+2. Configure Environment Variables in Vercel:
+   - **Secret:** `DATABASE_URL`, `AUTH_SECRET`, `GROQ_API_KEY`, and optionally `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+   - **Config:** `NEXT_PUBLIC_SITE_URL` (`https://buildemics-ruby.vercel.app`), `GROQ_MODEL` (`openai/gpt-oss-120b`)
+3. `vercel.json` automatically runs `prisma generate`, attempts `prisma db push`, and builds Next.js. If using a pooled URL and tables weren't pushed during build, run `npx prisma db push --accept-data-loss` once locally against Neon's direct connection string. (Sample data auto-seeds on first visit if empty.)
+4. For Google Sign-In in production, add `https://buildemics-ruby.vercel.app` and `https://buildemics-ruby.vercel.app/api/auth/google/callback` in Google Cloud Console and publish the OAuth consent screen.
