@@ -24,7 +24,7 @@ export default async function LoginPage({
     resolvedSearchParams.mode === "register" ? "register" : "login";
 
   return (
-    <div className="min-h-screen flex flex-col bg-chalk">
+    <div className="min-h-screen flex flex-col bg-chalk dark:bg-[#0e1017] transition-colors">
       <Navbar user={null} />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <LoginClient

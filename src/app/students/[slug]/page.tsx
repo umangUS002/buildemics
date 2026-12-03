@@ -98,7 +98,7 @@ export default async function StudentProfilePage({
   const jsonLd = buildPersonJsonLd(profile);
 
   return (
-    <div className="min-h-screen flex flex-col bg-chalk">
+    <div className="min-h-screen flex flex-col bg-chalk dark:bg-[#0e1017] transition-colors">
       {/* Structured schema.org Person JSON-LD for Google, ChatGPT & Perplexity */}
       <script
         type="application/ld+json"
@@ -112,13 +112,13 @@ export default async function StudentProfilePage({
         <div className="mb-6 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 hover:text-spark transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 dark:text-slate-300 hover:text-spark dark:hover:text-lilac transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Student Directory</span>
           </Link>
 
-          <span className="text-xs text-ink/50">
+          <span className="text-xs text-ink/50 dark:text-slate-400">
             Updated {new Date(profile.updatedAt).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
@@ -128,7 +128,7 @@ export default async function StudentProfilePage({
         </div>
 
         {/* Hero Profile Card */}
-        <article className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden mb-6">
+        <article className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-sm overflow-hidden mb-6">
           {profile.isBuildemicsResearcher && (
             <div className="h-2 w-full buildemics-gradient" />
           )}
@@ -164,15 +164,15 @@ export default async function StudentProfilePage({
                   ))}
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-bold text-ink tracking-tight mb-2">
+                <h1 className="text-2xl sm:text-4xl font-bold text-ink dark:text-white tracking-tight mb-2">
                   {profile.fullName}
                 </h1>
 
-                <p className="text-base sm:text-lg font-medium text-ink/85 leading-snug mb-3">
+                <p className="text-base sm:text-lg font-medium text-ink/85 dark:text-slate-200 leading-snug mb-3">
                   {profile.headline}
                 </p>
 
-                <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-ink/65">
+                <dl className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-ink/65 dark:text-slate-400">
                   {profile.grade && (
                     <div className="inline-flex items-center gap-1.5">
                       <dt className="sr-only">Grade</dt>
@@ -249,7 +249,7 @@ export default async function StudentProfilePage({
               >
                 About & Research Focus
               </h2>
-              <p className="text-sm sm:text-base text-ink/80 leading-relaxed whitespace-pre-line">
+              <p className="text-sm sm:text-base text-ink/80 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                 {profile.bio}
               </p>
             </section>
@@ -276,54 +276,54 @@ export default async function StudentProfilePage({
             <div className="flex items-center justify-between">
               <h2
                 id="projects-heading"
-                className="text-lg font-bold text-ink flex items-center gap-2"
+                className="text-lg font-bold text-ink dark:text-white flex items-center gap-2"
               >
-                <FolderGit2 className="w-5 h-5 text-spark" />
+                <FolderGit2 className="w-5 h-5 text-spark dark:text-lilac" />
                 <span>Research & Projects ({profile.projects.length})</span>
               </h2>
             </div>
 
             {profile.projects.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-ink/60">
+              <div className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200 dark:border-white/10 p-6 text-sm text-ink/60 dark:text-slate-400">
                 No public projects listed yet.
               </div>
             ) : (
               profile.projects.map((project, index) => (
                 <article
                   key={project.id || `${project.title}-${index}`}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs"
+                  className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/90 dark:border-white/10 p-5 sm:p-6 shadow-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-ink">
+                      <h3 className="text-base sm:text-lg font-bold text-ink dark:text-white">
                         {project.title}
                       </h3>
                       {project.isBuildemicsProject && (
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-lavender text-spark border border-lilac/40">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-lavender dark:bg-[#231942] text-spark dark:text-lilac border border-lilac/40">
                           Buildemics Mentored
                         </span>
                       )}
                     </div>
                     {project.year && (
-                      <span className="text-xs font-medium text-ink/50 bg-chalk px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-medium text-ink/50 dark:text-slate-400 bg-chalk dark:bg-white/5 px-2.5 py-1 rounded-full">
                         {project.year}
                       </span>
                     )}
                   </div>
 
                   {project.role && (
-                    <p className="text-xs font-semibold text-spark mb-2">
+                    <p className="text-xs font-semibold text-spark dark:text-lilac mb-2">
                       {project.role}
                     </p>
                   )}
 
-                  <p className="text-sm text-ink/80 leading-relaxed mb-3">
+                  <p className="text-sm text-ink/80 dark:text-slate-300 leading-relaxed mb-3">
                     {project.summary}
                   </p>
 
                   {project.outcomes && (
-                    <div className="mb-3 p-3 rounded-xl bg-chalk/90 border border-slate-200/70 text-xs sm:text-sm text-ink/85">
-                      <span className="font-semibold text-spark">
+                    <div className="mb-3 p-3 rounded-xl bg-chalk/90 dark:bg-[#0e1017] border border-slate-200/70 dark:border-white/10 text-xs sm:text-sm text-ink/85 dark:text-slate-200">
+                      <span className="font-semibold text-spark dark:text-lilac">
                         Key outcome:{" "}
                       </span>
                       {project.outcomes}
@@ -363,11 +363,11 @@ export default async function StudentProfilePage({
           <aside className="space-y-6">
             <section
               aria-labelledby="skills-heading"
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs"
+              className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/90 dark:border-white/10 p-5 sm:p-6 shadow-xs"
             >
               <h2
                 id="skills-heading"
-                className="text-sm font-bold text-ink uppercase tracking-wider mb-3"
+                className="text-sm font-bold text-ink dark:text-white uppercase tracking-wider mb-3"
               >
                 Skills & Tools
               </h2>
@@ -376,7 +376,7 @@ export default async function StudentProfilePage({
                   <Link
                     key={skill}
                     href={`/?skill=${encodeURIComponent(skill)}`}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-chalk text-ink hover:bg-lavender hover:text-spark border border-slate-200/80 transition-colors"
+                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-chalk dark:bg-white/5 text-ink dark:text-slate-200 hover:bg-lavender dark:hover:bg-spark/30 hover:text-spark dark:hover:text-lilac border border-slate-200/80 dark:border-white/10 transition-colors"
                   >
                     {skill}
                   </Link>
@@ -387,13 +387,13 @@ export default async function StudentProfilePage({
             {profile.links.length > 0 && (
               <section
                 aria-labelledby="links-heading"
-                className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs"
+                className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/90 dark:border-white/10 p-5 sm:p-6 shadow-xs"
               >
                 <h2
                   id="links-heading"
-                  className="text-sm font-bold text-ink uppercase tracking-wider mb-3 flex items-center gap-1.5"
+                  className="text-sm font-bold text-ink dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5"
                 >
-                  <Link2 className="w-4 h-4 text-spark" />
+                  <Link2 className="w-4 h-4 text-spark dark:text-lilac" />
                   <span>Verified Links</span>
                 </h2>
                 <ul className="space-y-2">
@@ -403,7 +403,7 @@ export default async function StudentProfilePage({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-chalk/70 hover:bg-lavender text-sm font-medium text-ink hover:text-spark transition-colors"
+                        className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-chalk/70 dark:bg-white/5 hover:bg-lavender dark:hover:bg-spark/30 text-sm font-medium text-ink dark:text-slate-200 hover:text-spark dark:hover:text-lilac transition-colors"
                       >
                         <span className="truncate">{link.label}</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />

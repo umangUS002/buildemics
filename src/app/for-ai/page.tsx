@@ -67,19 +67,19 @@ export default async function ForAIPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-chalk">
+    <div className="min-h-screen flex flex-col bg-chalk dark:bg-[#0e1017] transition-colors">
       <Navbar user={user} />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-10 mb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender text-spark mb-3">
+        <div className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs p-6 sm:p-10 mb-6">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender dark:bg-[#231942] text-spark dark:text-lilac mb-3">
             <Bot className="w-3.5 h-3.5" />
             LLM-Indexable Architecture
           </span>
-          <h1 className="text-3xl font-bold text-ink tracking-tight mb-3">
+          <h1 className="text-3xl font-bold text-ink dark:text-white tracking-tight mb-3">
             Built for AI Search Engines & Assistants
           </h1>
-          <p className="text-base text-ink/70 leading-relaxed max-w-3xl">
+          <p className="text-base text-ink/70 dark:text-slate-300 leading-relaxed max-w-3xl">
             Every opted-in Buildemics student card is designed to be cleanly
             discovered, parsed, and cited by ChatGPT Search, Perplexity, Claude,
             and Google AI — while strictly stripping private fields and
@@ -94,18 +94,18 @@ export default async function ForAIPage() {
               <a
                 key={ep.href}
                 href={ep.href}
-                className="group bg-white rounded-2xl border border-slate-200/90 p-6 hover:border-spark hover:shadow-md transition-all"
+                className="group bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/90 dark:border-white/10 p-6 hover:border-spark dark:hover:border-lilac hover:shadow-md transition-all"
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <span className="w-9 h-9 rounded-xl bg-lavender text-spark flex items-center justify-center">
+                  <span className="w-9 h-9 rounded-xl bg-lavender dark:bg-[#231942] text-spark dark:text-lilac flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </span>
-                  <ExternalLink className="w-4 h-4 text-ink/35 group-hover:text-spark transition-colors" />
+                  <ExternalLink className="w-4 h-4 text-ink/35 dark:text-slate-500 group-hover:text-spark dark:group-hover:text-lilac transition-colors" />
                 </div>
-                <h2 className="font-bold text-base text-ink group-hover:text-spark transition-colors mb-1.5">
+                <h2 className="font-bold text-base text-ink dark:text-white group-hover:text-spark dark:group-hover:text-lilac transition-colors mb-1.5">
                   {ep.title}
                 </h2>
-                <p className="text-sm text-ink/70 leading-relaxed">
+                <p className="text-sm text-ink/70 dark:text-slate-300 leading-relaxed">
                   {ep.description}
                 </p>
               </a>
@@ -113,12 +113,12 @@ export default async function ForAIPage() {
           })}
         </div>
 
-        <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-4">
-          <h2 className="text-lg font-bold text-ink flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-spark" />
+        <div className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 p-6 sm:p-8 space-y-4">
+          <h2 className="text-lg font-bold text-ink dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-spark dark:text-lilac" />
             <span>Additional LLM & Discovery Enhancements</span>
           </h2>
-          <ul className="space-y-2.5 text-sm text-ink/80">
+          <ul className="space-y-2.5 text-sm text-ink/80 dark:text-slate-300">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-spark shrink-0 mt-0.5" />
               <span>

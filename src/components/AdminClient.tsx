@@ -121,17 +121,17 @@ export function AdminClient({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8 mb-6">
+      <div className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs p-6 sm:p-8 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender text-spark mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender dark:bg-[#231942] text-spark dark:text-lilac mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
               Buildemics Program Admin
             </span>
-            <h1 className="text-2xl font-bold text-ink tracking-tight">
+            <h1 className="text-2xl font-bold text-ink dark:text-white tracking-tight">
               Featured &ldquo;Buildemics Researcher&rdquo; Controls
             </h1>
-            <p className="text-sm text-ink/65 mt-1">
+            <p className="text-sm text-ink/65 dark:text-slate-400 mt-1">
               Toggle the Buildemics Researcher badge for students who completed
               a mentorship programme. Featured students always appear first in
               the public directory.
@@ -146,14 +146,14 @@ export function AdminClient({
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
-        <div className="divide-y divide-slate-100">
+      <div className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs overflow-hidden">
+        <div className="divide-y divide-slate-100 dark:divide-white/10">
           {rows.map((row) => (
             <div key={row.id} className="p-5 sm:p-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="font-bold text-base text-ink">
+                    <span className="font-bold text-base text-ink dark:text-white">
                       {row.fullName}
                     </span>
                     {row.isBuildemicsResearcher && (

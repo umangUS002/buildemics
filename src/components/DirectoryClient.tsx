@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import {
-  ArrowRight,
-  Bot,
   Loader2,
   Search,
   Sparkles,
@@ -13,7 +11,6 @@ import {
 } from "lucide-react";
 import type { PublicStudentProfile } from "@/lib/types";
 import type { NavbarUser } from "./Navbar";
-import { HeroSpotlight } from "./HeroSpotlight";
 import { FeaturedResearchersBand } from "./FeaturedResearchersBand";
 import { StudentCard } from "./StudentCard";
 import { StudentPreviewModal } from "./StudentPreviewModal";
@@ -119,137 +116,92 @@ export function DirectoryClient({
     setResearchersOnly(false);
   }
 
-  function handleHeroGradeSelect(selected: number) {
-    setGrade((prev) => (prev === selected ? null : selected));
-    const el = document.getElementById("directory-browse");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
   const heroFeatured = initialProfiles.filter((p) => p.isBuildemicsResearcher);
   const featuredProfiles = profiles.filter((p) => p.isBuildemicsResearcher);
   const otherProfiles = profiles.filter((p) => !p.isBuildemicsResearcher);
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Hero Section matching buildemics.com exact visual style */}
-      <section className="buildemics-hero-glow overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7"
+      {/* Compact Orbital Gradient Hero Banner matching requested design */}
+      <section className="pt-8 sm:pt-10 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden rounded-3xl px-7 py-11 sm:px-14 sm:py-14 shadow-[0_24px_60px_rgba(47,26,163,0.18)]"
+            style={{
+              background:
+                "linear-gradient(120deg, #BA8CEE 0%, #6D32E3 48%, #2F1AA3 100%)",
+            }}
+          >
+            {/* Sweeping orbital curves + glowing nodes */}
+            <svg
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
+              viewBox="0 0 1100 420"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05 }}
-                className="inline-flex items-center px-4 py-1.5 rounded-full bg-white shadow-[0_4px_20px_rgba(92,31,208,0.10)] border border-lilac/30 text-[12.5px] font-semibold text-spark mb-7"
-              >
-                Grades 6 to 12, one to one with PhD mentors
-              </motion.div>
+              <path
+                d="M 120 40 C 380 40, 520 340, 1080 280"
+                stroke="#FFFFFF"
+                strokeWidth="1.2"
+                strokeOpacity="0.55"
+              />
+              <path
+                d="M 240 410 C 560 360, 740 240, 1120 260"
+                stroke="#FFFFFF"
+                strokeWidth="1"
+                strokeOpacity="0.4"
+              />
+              <circle cx="310" cy="48" r="3" fill="#FFFFFF" fillOpacity="0.8" />
+              <circle cx="678" cy="295" r="5" fill="#FFFFFF" fillOpacity="0.85" />
+              <circle cx="842" cy="258" r="2.8" fill="#FFFFFF" fillOpacity="0.7" />
+            </svg>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.12 }}
-                className="text-[42px] sm:text-[56px] lg:text-[64px] font-bold text-ink tracking-[-0.035em] leading-[1.04] mb-6"
-              >
-                Where curiosity
+            <div className="relative z-10 max-w-2xl">
+              <h1 className="font-sans text-[40px] sm:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] mb-5">
+                <span className="text-white">Where curiosity</span>
                 <br />
-                meets <span className="text-spark">public proof.</span>
-              </motion.h1>
+                <span className="text-white">meets </span>
+                <span className="text-[#1F0F6B]">rigor.</span>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.18 }}
-                className="text-[16px] sm:text-[17.5px] text-ink/70 leading-[1.65] max-w-xl mb-8"
-              >
-                Buildemics pairs school students with working PhD researchers for
-                ten weeks of real research. Explore student projects, skills,
-                and verified research cards across Grades 6–12.
-              </motion.p>
+              <p className="text-[15.5px] sm:text-[17px] text-white/90 leading-[1.6] max-w-lg mb-8">
+                Upload a PDF or project notes, let AI structure your work,
+                choose exactly which fields are public, and share one clean URL
+                ready for mentors and AI search.
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-3.5 mb-9"
-              >
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <div className="flex flex-wrap items-center gap-3.5">
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     href={user ? "/profile" : "/login?mode=register"}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-[14.5px] font-semibold text-white buildemics-gradient shadow-[0_8px_24px_rgba(92,31,208,0.28)] hover:opacity-95 transition-opacity"
+                    className="inline-flex items-center justify-center px-7 py-3 rounded-full text-[14px] font-semibold bg-white text-spark shadow-sm hover:bg-lavender transition-colors"
                   >
-                    <span>
-                      {user ? "Open Profile Studio" : "Build your card"}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
+                    {user ? "Open Profile Studio" : "Build your card"}
                   </Link>
                 </motion.div>
 
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     href="/for-ai"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-[14.5px] font-semibold text-spark bg-white border border-spark/70 hover:bg-lavender transition-colors"
+                    className="inline-flex items-center justify-center px-7 py-3 rounded-full text-[14px] font-semibold text-white border border-white/65 hover:bg-white/12 transition-colors"
                   >
-                    <Bot className="w-4 h-4" />
-                    <span>AI &amp; LLM Index</span>
+                    Explore AI index
                   </Link>
                 </motion.div>
-              </motion.div>
-
-              {/* Signature Grade Pill Circles matching buildemics.com */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.3 }}
-              >
-                <p className="text-[13px] font-medium text-ink/60 mb-3">
-                  Browse directory by grade:
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {[6, 7, 8, 9, 10, 11, 12].map((g) => (
-                    <motion.button
-                      key={g}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.92 }}
-                      type="button"
-                      onClick={() => handleHeroGradeSelect(g)}
-                      className={`w-10 h-10 rounded-full text-[13.5px] font-semibold transition-colors cursor-pointer ${
-                        grade === g
-                          ? "buildemics-gradient text-white shadow-md"
-                          : "bg-white text-ink shadow-[0_3px_12px_rgba(37,40,41,0.07)] border border-slate-100 hover:border-spark/40 hover:text-spark"
-                      }`}
-                    >
-                      {g}
-                    </motion.button>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.div>
-
-            <div className="lg:col-span-5">
-              <HeroSpotlight featured={heroFeatured} />
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Featured Dark Deep Section matching buildemics.com Founding Cohort band */}
-      <FeaturedResearchersBand
-        researchers={heroFeatured}
-        onQuickInspect={setInspecting}
-      />
-
-      {/* Main Directory Section on Chalk #F1F5F6 */}
+      {/* Main Directory Section (Search + Cards FIRST, Featured Dark Carousel BELOW) */}
       <div
         id="directory-browse"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
       >
         {/* Clean Floating Search Bar */}
         <motion.section
@@ -258,24 +210,24 @@ export function DirectoryClient({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
           aria-label="Search and filter students"
-          className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_24px_rgba(37,40,41,0.04)] p-4 sm:p-5 mb-12"
+          className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-[0_4px_24px_rgba(37,40,41,0.04)] p-4 sm:p-5 mb-12"
         >
           <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
             <div className="relative flex-1">
-              <Search className="w-[18px] h-[18px] text-spark/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-[18px] h-[18px] text-spark/70 dark:text-lilac absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder='Search by topic, skill, or natural language (e.g. "students who did climate research")'
                 aria-label="Search students by topic, skill, project, or natural language"
-                className="w-full pl-11 pr-10 py-3 rounded-xl bg-chalk/60 border border-slate-200/80 text-[14.5px] text-ink placeholder:text-ink/45 focus:outline-none focus:bg-white focus:border-spark focus:ring-2 focus:ring-spark/12 transition-all"
+                className="w-full pl-11 pr-10 py-3 rounded-xl bg-chalk/60 dark:bg-[#0e1017] border border-slate-200/80 dark:border-white/10 text-[14.5px] text-ink dark:text-slate-100 placeholder:text-ink/45 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-[#12141e] focus:border-spark dark:focus:border-lilac focus:ring-2 focus:ring-spark/12 transition-all"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-ink/45 hover:text-ink cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-ink/45 dark:text-slate-400 hover:text-ink dark:hover:text-white cursor-pointer"
                   aria-label="Clear search query"
                 >
                   <X className="w-4 h-4" />
@@ -285,10 +237,26 @@ export function DirectoryClient({
 
             <div className="flex flex-wrap items-center gap-2.5">
               <select
+                value={grade ?? ""}
+                onChange={(e) =>
+                  setGrade(e.target.value ? Number(e.target.value) : null)
+                }
+                aria-label="Filter by grade"
+                className="px-4 py-3 rounded-xl bg-chalk/60 dark:bg-[#0e1017] border border-slate-200/80 dark:border-white/10 text-[13.5px] font-medium text-ink dark:text-slate-200 focus:outline-none focus:border-spark dark:focus:border-lilac"
+              >
+                <option value="">All grades</option>
+                {[6, 7, 8, 9, 10, 11, 12].map((g) => (
+                  <option key={g} value={g}>
+                    Grade {g}
+                  </option>
+                ))}
+              </select>
+
+              <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 aria-label="Filter by subject"
-                className="px-4 py-3 rounded-xl bg-chalk/60 border border-slate-200/80 text-[13.5px] font-medium text-ink focus:outline-none focus:border-spark"
+                className="px-4 py-3 rounded-xl bg-chalk/60 dark:bg-[#0e1017] border border-slate-200/80 dark:border-white/10 text-[13.5px] font-medium text-ink dark:text-slate-200 focus:outline-none focus:border-spark dark:focus:border-lilac"
               >
                 <option value="">All subjects</option>
                 {facets.subjects.map((subj) => (
@@ -305,7 +273,7 @@ export function DirectoryClient({
                 className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-[13.5px] font-semibold border transition-all cursor-pointer ${
                   researchersOnly
                     ? "buildemics-gradient text-white border-transparent shadow-xs"
-                    : "bg-lavender text-spark border-lilac/40 hover:border-spark/50"
+                    : "bg-lavender dark:bg-[#231942] text-spark dark:text-lilac border-lilac/40 dark:border-lilac/30 hover:border-spark/50"
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -314,9 +282,11 @@ export function DirectoryClient({
             </div>
           </div>
 
-          <div className="mt-3.5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-3.5 pt-3.5 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12px] font-medium text-ink/45">Try:</span>
+              <span className="text-[12px] font-medium text-ink/45 dark:text-slate-400">
+                Try:
+              </span>
               {SEMANTIC_PROMPTS.map((prompt) => (
                 <motion.button
                   key={prompt}
@@ -326,7 +296,7 @@ export function DirectoryClient({
                   className={`px-3 py-1 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                     query === prompt
                       ? "bg-spark text-white"
-                      : "bg-chalk text-ink/65 hover:bg-lavender hover:text-spark"
+                      : "bg-chalk dark:bg-white/5 text-ink/65 dark:text-slate-300 hover:bg-lavender dark:hover:bg-spark/25 hover:text-spark dark:hover:text-lilac"
                   }`}
                 >
                   {prompt}
@@ -339,7 +309,7 @@ export function DirectoryClient({
                 <button
                   type="button"
                   onClick={() => setGrade(null)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lavender text-spark font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lavender dark:bg-spark/30 text-spark dark:text-lilac font-semibold cursor-pointer"
                 >
                   Grade {grade} <X className="w-3 h-3" />
                 </button>
@@ -357,15 +327,15 @@ export function DirectoryClient({
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="font-semibold text-spark hover:underline cursor-pointer"
+                  className="font-semibold text-spark dark:text-lilac hover:underline cursor-pointer"
                 >
                   Reset
                 </button>
               )}
-              <span className="text-ink/55 font-medium pl-1">
+              <span className="text-ink/55 dark:text-slate-400 font-medium pl-1">
                 {loading ? (
                   <span className="inline-flex items-center gap-1">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-spark" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-spark dark:text-lilac" />
                     Searching...
                   </span>
                 ) : (
@@ -380,11 +350,11 @@ export function DirectoryClient({
 
         {/* Results */}
         {profiles.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-14 text-center">
-            <p className="text-xl font-bold text-ink mb-2">
+          <div className="bg-white dark:bg-[#161923] rounded-2xl border border-slate-200/80 dark:border-white/10 p-14 text-center">
+            <p className="text-xl font-bold text-ink dark:text-white mb-2">
               No matching student profiles
             </p>
-            <p className="text-sm text-ink/60 mb-6 max-w-md mx-auto">
+            <p className="text-sm text-ink/60 dark:text-slate-400 mb-6 max-w-md mx-auto">
               Try clearing a grade or skill filter, or search broadly like
               &ldquo;climate&rdquo;, &ldquo;AI&rdquo;, or &ldquo;hardware&rdquo;.
             </p>
@@ -399,10 +369,10 @@ export function DirectoryClient({
         ) : query.trim() ? (
           <section aria-label="Search results">
             <div className="mb-8">
-              <p className="text-[13px] font-semibold text-spark mb-1.5">
+              <p className="text-[13px] font-semibold text-spark dark:text-lilac mb-1.5">
                 Semantic Search Results
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink dark:text-white">
                 Matches for &ldquo;{query.trim()}&rdquo;
               </h2>
             </div>
@@ -426,12 +396,12 @@ export function DirectoryClient({
             {featuredProfiles.length > 0 && (
               <section aria-label="Featured Buildemics Researchers">
                 <div className="mb-8">
-                  <p className="text-[13px] font-semibold text-spark mb-2">
+                  <p className="text-[13px] font-semibold text-spark dark:text-lilac mb-2">
                     Featured Alumni
                   </p>
-                  <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-ink max-w-2xl">
+                  <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-ink dark:text-white max-w-2xl">
                     Buildemics Researchers{" "}
-                    <span className="text-spark">
+                    <span className="text-spark dark:text-lilac">
                       mentored one-to-one by PhDs.
                     </span>
                   </h2>
@@ -457,12 +427,14 @@ export function DirectoryClient({
             {otherProfiles.length > 0 && (
               <section aria-label="Student Builders and Explorers">
                 <div className="mb-8">
-                  <p className="text-[13px] font-semibold text-spark mb-2">
+                  <p className="text-[13px] font-semibold text-spark dark:text-lilac mb-2">
                     Community Directory
                   </p>
-                  <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-ink max-w-2xl">
+                  <h2 className="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-ink dark:text-white max-w-2xl">
                     Student builders{" "}
-                    <span className="text-spark">shipping real projects.</span>
+                    <span className="text-spark dark:text-lilac">
+                      shipping real projects.
+                    </span>
                   </h2>
                 </div>
 
@@ -485,6 +457,12 @@ export function DirectoryClient({
           </div>
         )}
       </div>
+
+      {/* Featured Dark Deep Section placed BELOW the search & directory grid */}
+      <FeaturedResearchersBand
+        researchers={heroFeatured}
+        onQuickInspect={setInspecting}
+      />
 
       <StudentPreviewModal
         student={inspecting}

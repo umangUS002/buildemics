@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, ShieldCheck, User as UserIcon, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export interface NavbarUser {
   userId: string;
@@ -79,7 +80,7 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/70">
+    <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#12141e]/95 backdrop-blur-md border-b border-slate-200/70 dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -89,12 +90,11 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
           <span className="transition-transform group-hover:scale-105">
             <BuildemicsLogoMark />
           </span>
-          <span className="font-bold text-[19px] tracking-[-0.025em] text-ink">
+          <span className="font-bold text-[19px] tracking-[-0.025em] text-ink dark:text-white">
             buildemics
           </span>
         </Link>
 
-        {/* Clean Center Navigation matching buildemics.com */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Main">
           {navItems.map((item) => {
             const active = pathname === item.href;
@@ -103,7 +103,9 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
                 key={item.href}
                 href={item.href}
                 className={`text-[14px] font-medium transition-colors ${
-                  active ? "text-spark" : "text-ink/80 hover:text-spark"
+                  active
+                    ? "text-spark dark:text-lilac"
+                    : "text-ink/80 dark:text-slate-300 hover:text-spark dark:hover:text-lilac"
                 }`}
               >
                 {item.label}
@@ -114,21 +116,22 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
             href="https://buildemics.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] font-medium text-ink/70 hover:text-spark transition-colors"
+            className="text-[14px] font-medium text-ink/70 dark:text-slate-400 hover:text-spark dark:hover:text-lilac transition-colors"
           >
             buildemics.com
           </a>
         </nav>
 
-        {/* Right Actions matching buildemics.com pill aesthetic */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
+
           {user ? (
             <>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink/75 pr-1">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink/75 dark:text-slate-300 pr-1">
                 {user.role === "ADMIN" ? (
-                  <ShieldCheck className="w-4 h-4 text-spark" />
+                  <ShieldCheck className="w-4 h-4 text-spark dark:text-lilac" />
                 ) : (
-                  <UserIcon className="w-4 h-4 text-spark" />
+                  <UserIcon className="w-4 h-4 text-spark dark:text-lilac" />
                 )}
                 <span className="max-w-[140px] truncate">{user.name}</span>
               </span>
@@ -142,7 +145,7 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="p-2 rounded-full text-ink/55 hover:text-ink hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-2 rounded-full text-ink/55 dark:text-slate-400 hover:text-ink dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 title="Sign out"
                 aria-label="Sign out"
               >
@@ -153,13 +156,13 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
             <>
               <Link
                 href="/for-ai"
-                className="px-5 py-2 rounded-full text-[13.5px] font-medium text-spark border border-spark/70 bg-white hover:bg-lavender transition-colors"
+                className="px-5 py-2 rounded-full text-[13.5px] font-medium text-spark dark:text-lilac border border-spark/70 dark:border-lilac/50 bg-white dark:bg-transparent hover:bg-lavender dark:hover:bg-white/5 transition-colors"
               >
                 AI Index
               </Link>
               <Link
                 href="/login"
-                className="px-3 py-2 text-[14px] font-medium text-ink hover:text-spark transition-colors"
+                className="px-3 py-2 text-[14px] font-medium text-ink dark:text-slate-200 hover:text-spark dark:hover:text-lilac transition-colors"
               >
                 Log in
               </Link>
@@ -173,20 +176,22 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
           )}
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          className="md:hidden p-2 rounded-lg text-ink hover:bg-slate-100"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* Mobile Controls */}
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="p-2 rounded-lg text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#12141e] px-4 py-4 space-y-2">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -194,14 +199,14 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
               onClick={() => setMobileOpen(false)}
               className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium ${
                 pathname === item.href
-                  ? "bg-lavender text-spark"
-                  : "text-ink hover:bg-slate-100"
+                  ? "bg-lavender dark:bg-spark/25 text-spark dark:text-lilac"
+                  : "text-ink dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
               }`}
             >
               {item.label}
             </Link>
           ))}
-          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex flex-col gap-2">
             {user ? (
               <>
                 <Link
@@ -214,7 +219,7 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full text-center px-4 py-2 rounded-full text-sm font-medium border border-slate-200 text-ink"
+                  className="w-full text-center px-4 py-2 rounded-full text-sm font-medium border border-slate-200 dark:border-white/15 text-ink dark:text-slate-200"
                 >
                   Sign out ({user.name})
                 </button>
@@ -224,7 +229,7 @@ export function Navbar({ user }: { user: NavbarUser | null }) {
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2.5 rounded-full text-sm font-medium border border-spark/60 text-spark"
+                  className="w-full text-center px-4 py-2.5 rounded-full text-sm font-medium border border-spark/60 dark:border-lilac/50 text-spark dark:text-lilac"
                 >
                   Log in
                 </Link>

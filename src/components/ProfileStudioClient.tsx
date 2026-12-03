@@ -215,12 +215,20 @@ export function ProfileStudioClient({
         body: formData,
       });
 
-      const data = (await res.json()) as {
+      const rawBody = await res.text();
+      let data: {
         extracted?: AIExtractedProfile;
         rawResumeText?: string;
         rawProjectNotes?: string;
         error?: string;
-      };
+      } = {};
+      try {
+        data = JSON.parse(rawBody);
+      } catch {
+        data = {
+          error: `Server returned HTTP ${res.status}. Please refresh the page and try again.`,
+        };
+      }
 
       if (!res.ok || !data.extracted) {
         setBanner({
@@ -401,7 +409,7 @@ export function ProfileStudioClient({
       )}
 
       {/* Step 1: Explicit Consent & Per-Field Privacy */}
-      <section className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+      <section className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs p-6 sm:p-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 mb-2">
@@ -418,10 +426,10 @@ export function ProfileStudioClient({
                 </span>
               )}
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-ink">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink dark:text-white">
               &ldquo;Show my profile in the Buildemics public directory.&rdquo;
             </h1>
-            <p className="text-sm text-ink/65 mt-1">
+            <p className="text-sm text-ink/65 dark:text-slate-400 mt-1">
               Nothing is public without your explicit opt-in. Turning this off
               immediately hides your profile from the directory, search results,
               sitemap, and AI/LLM endpoints.
@@ -511,7 +519,7 @@ export function ProfileStudioClient({
       </section>
 
       {/* Step 2: Upload Resume (PDF) + Projects & AI Card Builder */}
-      <section className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8">
+      <section className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender text-spark">
@@ -667,7 +675,7 @@ export function ProfileStudioClient({
       {/* Step 3: Review, Edit & Live Card Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Editable Structured Form */}
-        <section className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 sm:p-8 space-y-5">
+        <section className="lg:col-span-7 bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs p-6 sm:p-8 space-y-5">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender text-spark">
@@ -1033,7 +1041,7 @@ export function ProfileStudioClient({
             )}
           </div>
 
-          <div className="bg-white rounded-3xl border border-lilac/60 shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-[#161923] rounded-3xl border border-lilac/60 dark:border-lilac/35 shadow-sm overflow-hidden">
             {isFeatured && <div className="h-1.5 w-full buildemics-gradient" />}
             <div className="p-6">
               <div className="flex items-start justify-between gap-3 mb-4">

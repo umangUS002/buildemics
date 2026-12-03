@@ -2,36 +2,102 @@ import { z } from "zod";
 import { inferLinkKind, isSafeHttpUrl } from "./privacy";
 import type { AIExtractedProfile, ProjectDTO, StudentLink } from "./types";
 
+function parseNullableGrade(val: unknown): number | null {
+  if (val === null || val === undefined || val === "") return null;
+  const num =
+    typeof val === "number"
+      ? val
+      : typeof val === "string"
+      ? Number((val.match(/\d+/) || [])[0])
+      : NaN;
+  if (!Number.isFinite(num)) return null;
+  const rounded = Math.round(num);
+  return rounded >= 6 && rounded <= 12 ? rounded : null;
+}
+
 const ExtractedProjectSchema = z.object({
-  title: z.string().min(1).max(160),
-  summary: z.string().min(1).max(1000),
-  outcomes: z.string().max(400).nullable().optional(),
-  role: z.string().max(120).nullable().optional(),
-  year: z.string().max(20).nullable().optional(),
-  url: z.string().max(500).nullable().optional(),
-  tags: z.array(z.string().max(40)).max(8).default([]),
+  title: z.string().trim().min(1).transform((s) => s.slice(0, 180)),
+  summary: z.string().trim().min(1).transform((s) => s.slice(0, 1200)),
+  outcomes: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 500))
+    .nullable()
+    .optional(),
+  role: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 140))
+    .nullable()
+    .optional(),
+  year: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 40))
+    .nullable()
+    .optional(),
+  url: z.string().trim().nullable().optional(),
+  tags: z
+    .array(z.string().trim())
+    .transform((arr) => arr.filter(Boolean).slice(0, 8))
+    .default([]),
 });
 
 const ExtractedLinkSchema = z.object({
-  label: z.string().min(1).max(60),
-  url: z.string().min(4).max(500),
+  label: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 80))
+    .default("Link"),
+  url: z.string().trim().default(""),
   kind: z
     .enum(["github", "scholar", "portfolio", "paper", "linkedin", "other"])
+    .catch("other")
     .optional(),
 });
 
 const ExtractedProfileSchema = z.object({
-  fullName: z.string().min(1).max(120),
-  school: z.string().max(160).nullable().optional(),
-  grade: z.number().int().min(6).max(12).nullable().optional(),
-  location: z.string().max(120).nullable().optional(),
-  headline: z.string().min(1).max(220),
-  bio: z.string().min(1).max(1200),
-  subjects: z.array(z.string().max(50)).max(8).default([]),
-  skills: z.array(z.string().max(50)).max(16).default([]),
-  links: z.array(ExtractedLinkSchema).max(8).default([]),
-  projects: z.array(ExtractedProjectSchema).max(10).default([]),
-  extractionNotes: z.string().max(400).optional(),
+  fullName: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((s) => s.slice(0, 120)),
+  school: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 180))
+    .nullable()
+    .optional(),
+  grade: z
+    .preprocess(parseNullableGrade, z.number().int().min(6).max(12).nullable())
+    .optional(),
+  location: z
+    .string()
+    .trim()
+    .transform((s) => s.slice(0, 120))
+    .nullable()
+    .optional(),
+  headline: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((s) => s.slice(0, 240)),
+  bio: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((s) => s.slice(0, 1600)),
+  subjects: z
+    .array(z.string().trim())
+    .transform((arr) => arr.filter(Boolean).slice(0, 8))
+    .default([]),
+  skills: z
+    .array(z.string().trim())
+    .transform((arr) => arr.filter(Boolean).slice(0, 18))
+    .default([]),
+  links: z.array(ExtractedLinkSchema).default([]),
+  projects: z.array(ExtractedProjectSchema).default([]),
+  extractionNotes: z.string().nullable().optional(),
 });
 
 export async function extractTextFromPdfBuffer(buffer: Buffer): Promise<string> {
@@ -123,7 +189,7 @@ function sanitizeExtractedData(
     skills: Array.from(new Set(parsed.skills.map((s) => s.trim()).filter(Boolean))).slice(0, 14),
     links,
     projects,
-    extractionNotes: parsed.extractionNotes,
+    extractionNotes: parsed.extractionNotes || undefined,
     source,
   };
 }
@@ -456,7 +522,7 @@ export function heuristicExtractProfile(
     links,
     projects,
     extractionNotes:
-      "Structured locally using deterministic resume parser (configure GEMINI_API_KEY or OPENAI_API_KEY for full LLM synthesis).",
+      "Structured locally using deterministic resume parser (configure GROQ_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY for full LLM synthesis).",
     source: "heuristic",
   };
 }
@@ -482,17 +548,29 @@ export async function generateStructuredProfileFromRaw(input: {
     .filter(Boolean)
     .join("\n\n");
 
-  try {
-    const groqResult = await extractWithOpenAICompatible({
-      endpoint: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: process.env.GROQ_API_KEY,
-      model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
-      source: "groq",
-      promptInput,
-    });
-    if (groqResult) return groqResult;
-  } catch (err) {
-    console.warn("Groq extraction failed, trying next provider:", err);
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (groqKey) {
+    const groqCandidates = Array.from(
+      new Set([
+        process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+      ])
+    );
+    for (const model of groqCandidates) {
+      try {
+        const groqResult = await extractWithOpenAICompatible({
+          endpoint: "https://api.groq.com/openai/v1/chat/completions",
+          apiKey: groqKey,
+          model,
+          source: "groq",
+          promptInput,
+        });
+        if (groqResult) return groqResult;
+      } catch (err) {
+        console.warn(`Groq extraction (${model}) failed:`, err);
+      }
+    }
   }
 
   try {

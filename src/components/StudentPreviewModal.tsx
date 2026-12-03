@@ -66,7 +66,7 @@ export function StudentPreviewModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-slate-200"
+            className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-white dark:bg-[#161923] rounded-3xl shadow-2xl border border-slate-200 dark:border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
             {student.isBuildemicsResearcher && (
@@ -85,10 +85,10 @@ export function StudentPreviewModal({
                         : ""}
                     </span>
                   )}
-                  <h2 className="text-2xl font-bold text-ink tracking-tight">
+                  <h2 className="text-2xl font-bold text-ink dark:text-white tracking-tight">
                     {student.fullName}
                   </h2>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/65 mt-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink/65 dark:text-slate-400 mt-1">
                     {student.grade && (
                       <span className="inline-flex items-center gap-1">
                         <GraduationCap className="w-4 h-4 text-spark" />
@@ -115,10 +115,10 @@ export function StudentPreviewModal({
                 </button>
               </div>
 
-              <p className="text-base font-semibold text-ink mb-2">
+              <p className="text-base font-semibold text-ink dark:text-white mb-2">
                 {student.headline}
               </p>
-              <p className="text-sm text-ink/75 leading-relaxed mb-5">
+              <p className="text-sm text-ink/75 dark:text-slate-300 leading-relaxed mb-5">
                 {student.bio}
               </p>
 
@@ -144,7 +144,7 @@ export function StudentPreviewModal({
                   {student.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-chalk text-ink border border-slate-200"
+                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-chalk dark:bg-white/5 text-ink dark:text-slate-200 border border-slate-200 dark:border-white/10"
                     >
                       {skill}
                     </span>
@@ -153,29 +153,29 @@ export function StudentPreviewModal({
               </div>
 
               <div className="space-y-3 mb-6">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-ink/50">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-ink/50 dark:text-slate-400">
                   Research & Projects ({student.projects.length})
                 </h3>
                 {student.projects.map((proj, idx) => (
                   <div
                     key={proj.id || `${proj.title}-${idx}`}
-                    className="p-4 rounded-2xl bg-chalk/80 border border-slate-200/80"
+                    className="p-4 rounded-2xl bg-chalk/80 dark:bg-[#0e1017] border border-slate-200/80 dark:border-white/10"
                   >
                     <div className="flex items-start justify-between gap-2 mb-1">
-                      <h4 className="font-semibold text-sm text-ink">
+                      <h4 className="font-semibold text-sm text-ink dark:text-white">
                         {proj.title}
                       </h4>
                       {proj.year && (
-                        <span className="text-xs text-ink/50 shrink-0">
+                        <span className="text-xs text-ink/50 dark:text-slate-400 shrink-0">
                           {proj.year}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink/75 dark:text-slate-300 leading-relaxed">
                       {proj.summary}
                     </p>
                     {proj.outcomes && (
-                      <p className="text-xs font-medium text-spark mt-2">
+                      <p className="text-xs font-medium text-spark dark:text-lilac mt-2">
                         Outcome: {proj.outcomes}
                       </p>
                     )}

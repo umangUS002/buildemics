@@ -16,7 +16,7 @@ export default async function HomePage() {
   const jsonLd = buildDirectoryJsonLd(directoryData.profiles);
 
   return (
-    <div className="min-h-screen flex flex-col bg-chalk">
+    <div className="min-h-screen flex flex-col bg-chalk dark:bg-[#0e1017] transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

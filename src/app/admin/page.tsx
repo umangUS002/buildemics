@@ -43,7 +43,7 @@ export default async function AdminPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-chalk">
+    <div className="min-h-screen flex flex-col bg-chalk dark:bg-[#0e1017] transition-colors">
       <Navbar user={user} />
       <main className="flex-1">
         <AdminClient initialProfiles={rows} />

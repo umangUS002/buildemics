@@ -46,10 +46,10 @@ export function StudentCard({
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{ y: -4 }}
-      className={`group flex flex-col bg-white rounded-2xl p-7 border transition-shadow duration-200 ${
+      className={`group flex flex-col bg-white dark:bg-[#161923] rounded-2xl p-7 border transition-shadow duration-200 ${
         isFeatured
-          ? "border-lilac/55 shadow-[0_4px_22px_rgba(92,31,208,0.05)] hover:shadow-[0_18px_40px_rgba(92,31,208,0.12)] hover:border-spark/50"
-          : "border-slate-200/75 shadow-[0_2px_14px_rgba(37,40,41,0.03)] hover:shadow-[0_16px_34px_rgba(37,40,41,0.08)] hover:border-lilac/70"
+          ? "border-lilac/55 dark:border-lilac/35 shadow-[0_4px_22px_rgba(92,31,208,0.05)] hover:shadow-[0_18px_40px_rgba(92,31,208,0.15)] hover:border-spark/50 dark:hover:border-lilac/70"
+          : "border-slate-200/75 dark:border-white/10 shadow-[0_2px_14px_rgba(37,40,41,0.03)] hover:shadow-[0_16px_34px_rgba(37,40,41,0.08)] hover:border-lilac/70 dark:hover:border-lilac/50"
       }`}
     >
       {/* Top Row: Clean Lavender Icon Tile + Subtle Status */}
@@ -58,7 +58,7 @@ export function StudentCard({
           className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${
             isFeatured
               ? "buildemics-gradient text-white shadow-xs"
-              : "bg-lavender text-spark"
+              : "bg-lavender dark:bg-[#231942] text-spark dark:text-lilac"
           }`}
           aria-hidden="true"
         >
@@ -66,13 +66,13 @@ export function StudentCard({
         </div>
 
         {isFeatured ? (
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11.5px] font-semibold bg-lavender text-spark">
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11.5px] font-semibold bg-lavender dark:bg-[#231942] text-spark dark:text-lilac">
             <Sparkles className="w-3 h-3" />
             Buildemics Researcher
           </span>
         ) : (
           student.subjects[0] && (
-            <span className="text-[12px] font-medium text-ink/50 truncate max-w-[160px]">
+            <span className="text-[12px] font-medium text-ink/50 dark:text-slate-400 truncate max-w-[160px]">
               {student.subjects[0]}
             </span>
           )
@@ -83,22 +83,22 @@ export function StudentCard({
       <div>
         <Link
           href={`/students/${student.slug}`}
-          className="text-[19px] font-bold tracking-[-0.015em] text-ink group-hover:text-spark transition-colors block truncate"
+          className="text-[19px] font-bold tracking-[-0.015em] text-ink dark:text-white group-hover:text-spark dark:group-hover:text-lilac transition-colors block truncate"
         >
           {student.fullName}
         </Link>
         {metaParts.length > 0 && (
-          <p className="text-[13px] text-ink/55 mt-0.5 truncate">
+          <p className="text-[13px] text-ink/55 dark:text-slate-400 mt-0.5 truncate">
             {metaParts.join(" · ")}
           </p>
         )}
       </div>
 
       {/* Headline & Concise Bio */}
-      <h3 className="text-[15px] font-semibold text-ink leading-[1.45] mt-4 line-clamp-2">
+      <h3 className="text-[15px] font-semibold text-ink dark:text-slate-100 leading-[1.45] mt-4 line-clamp-2">
         {student.headline}
       </h3>
-      <p className="text-[14px] text-ink/65 leading-[1.6] line-clamp-2 mt-2 mb-5">
+      <p className="text-[14px] text-ink/65 dark:text-slate-400 leading-[1.6] line-clamp-2 mt-2 mb-5">
         {student.bio}
       </p>
 
@@ -117,7 +117,7 @@ export function StudentCard({
                 className={`px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
                   isActive
                     ? "bg-spark text-white"
-                    : "bg-chalk text-ink/70 hover:bg-lavender hover:text-spark"
+                    : "bg-chalk dark:bg-white/5 text-ink/70 dark:text-slate-300 hover:bg-lavender dark:hover:bg-spark/30 hover:text-spark dark:hover:text-lilac"
                 }`}
               >
                 {skill}
@@ -125,17 +125,17 @@ export function StudentCard({
             );
           })}
           {student.skills.length > 3 && (
-            <span className="px-1.5 py-1 text-[12px] text-ink/45">
+            <span className="px-1.5 py-1 text-[12px] text-ink/45 dark:text-slate-500">
               +{student.skills.length - 3}
             </span>
           )}
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[13px]">
+        <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2 text-[13px]">
           <button
             type="button"
             onClick={() => onQuickInspect?.(student)}
-            className="inline-flex items-center gap-1.5 font-medium text-ink/55 hover:text-spark transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-medium text-ink/55 dark:text-slate-400 hover:text-spark dark:hover:text-lilac transition-colors cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>Quick inspect</span>
@@ -143,7 +143,7 @@ export function StudentCard({
 
           <Link
             href={`/students/${student.slug}`}
-            className="inline-flex items-center gap-1 font-semibold text-spark hover:text-deep transition-colors"
+            className="inline-flex items-center gap-1 font-semibold text-spark dark:text-lilac hover:text-deep dark:hover:text-white transition-colors"
           >
             <span>View profile</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -100,18 +100,18 @@ export function LoginClient({
 
   return (
     <div className="max-w-md w-full mx-auto">
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div className="bg-white dark:bg-[#161923] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-sm p-6 sm:p-8">
         <div className="text-center mb-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender text-spark text-xs font-semibold mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender dark:bg-[#231942] text-spark dark:text-lilac text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             Buildemics Student Portal
           </span>
-          <h1 className="text-2xl font-bold text-ink tracking-tight">
+          <h1 className="text-2xl font-bold text-ink dark:text-white tracking-tight">
             {mode === "login"
               ? "Welcome back"
               : "Create your student account"}
           </h1>
-          <p className="text-sm text-ink/65 mt-1">
+          <p className="text-sm text-ink/65 dark:text-slate-400 mt-1">
             {mode === "login"
               ? "Sign in with Google or email to manage consent and edit your card."
               : "Sign up with Google or email to turn your resume into a profile card."}
@@ -121,7 +121,7 @@ export function LoginClient({
         {/* Google OAuth Button */}
         <a
           href="/api/auth/google"
-          className="w-full py-3 px-4 rounded-full border border-slate-200 bg-white hover:bg-chalk/70 hover:border-slate-300 transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold text-ink shadow-2xs"
+          className="w-full py-3 px-4 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-[#1c202e] hover:bg-chalk/70 dark:hover:bg-[#24293a] hover:border-slate-300 transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold text-ink dark:text-white shadow-2xs"
         >
           <GoogleLogo />
           <span>Continue with Google</span>
@@ -129,10 +129,10 @@ export function LoginClient({
 
         <div className="relative my-5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-slate-200 dark:border-white/10" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-white px-3 text-ink/45 font-medium">
+            <span className="bg-white dark:bg-[#161923] px-3 text-ink/45 dark:text-slate-400 font-medium">
               or with email
             </span>
           </div>
