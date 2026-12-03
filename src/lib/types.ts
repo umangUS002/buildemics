@@ -74,5 +74,5 @@ export interface AIExtractedProfile {
   links: StudentLink[];
   projects: ProjectDTO[];
   extractionNotes?: string;
-  source: "gemini" | "openai" | "heuristic";
+  source: "groq" | "gemini" | "openai" | "heuristic";
 }

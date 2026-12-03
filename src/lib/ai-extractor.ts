@@ -90,7 +90,7 @@ Return ONLY valid JSON matching this shape:
 
 function sanitizeExtractedData(
   parsed: z.infer<typeof ExtractedProfileSchema>,
-  source: "gemini" | "openai" | "heuristic"
+  source: "groq" | "gemini" | "openai" | "heuristic"
 ): AIExtractedProfile {
   const links: StudentLink[] = parsed.links
     .filter((l) => isSafeHttpUrl(l.url))
@@ -173,31 +173,36 @@ async function extractWithGemini(promptInput: string): Promise<AIExtractedProfil
   return sanitizeExtractedData(validated, "gemini");
 }
 
-async function extractWithOpenAI(promptInput: string): Promise<AIExtractedProfile | null> {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+async function extractWithOpenAICompatible(options: {
+  endpoint: string;
+  apiKey: string | undefined;
+  model: string;
+  source: "groq" | "openai";
+  promptInput: string;
+}): Promise<AIExtractedProfile | null> {
+  const apiKey = options.apiKey?.trim();
   if (!apiKey) return null;
-  const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
 
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+  const response = await fetch(options.endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model,
+      model: options.model,
       temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: EXTRACTION_SYSTEM_PROMPT },
-        { role: "user", content: promptInput },
+        { role: "user", content: options.promptInput },
       ],
     }),
     signal: AbortSignal.timeout(25000),
   });
 
   if (!response.ok) {
-    throw new Error(`OpenAI API returned ${response.status}`);
+    throw new Error(`${options.source} API returned ${response.status}`);
   }
 
   const data = (await response.json()) as {
@@ -208,7 +213,7 @@ async function extractWithOpenAI(promptInput: string): Promise<AIExtractedProfil
 
   const json = JSON.parse(stripJsonFence(rawText));
   const validated = ExtractedProfileSchema.parse(json);
-  return sanitizeExtractedData(validated, "openai");
+  return sanitizeExtractedData(validated, options.source);
 }
 
 const KNOWN_SKILLS = [
@@ -478,14 +483,33 @@ export async function generateStructuredProfileFromRaw(input: {
     .join("\n\n");
 
   try {
-    const geminiResult = await extractWithGemini(promptInput);
-    if (geminiResult) return geminiResult;
+    const groqResult = await extractWithOpenAICompatible({
+      endpoint: "https://api.groq.com/openai/v1/chat/completions",
+      apiKey: process.env.GROQ_API_KEY,
+      model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+      source: "groq",
+      promptInput,
+    });
+    if (groqResult) return groqResult;
   } catch (err) {
-    console.warn("Gemini extraction failed, trying fallback:", err);
+    console.warn("Groq extraction failed, trying next provider:", err);
   }
 
   try {
-    const openAiResult = await extractWithOpenAI(promptInput);
+    const geminiResult = await extractWithGemini(promptInput);
+    if (geminiResult) return geminiResult;
+  } catch (err) {
+    console.warn("Gemini extraction failed, trying next provider:", err);
+  }
+
+  try {
+    const openAiResult = await extractWithOpenAICompatible({
+      endpoint: "https://api.openai.com/v1/chat/completions",
+      apiKey: process.env.OPENAI_API_KEY,
+      model: process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini",
+      source: "openai",
+      promptInput,
+    });
     if (openAiResult) return openAiResult;
   } catch (err) {
     console.warn("OpenAI extraction failed, trying local fallback:", err);

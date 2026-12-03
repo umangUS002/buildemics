@@ -7,7 +7,7 @@ Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma
 ## Key Features
 
 - **Consent-First & Granular Privacy**: Explicit opt-in (*"Show my profile in the Buildemics public directory"*) plus per-field toggles (`showSchool`, `showGrade`, `showEmail`, `showLinks`) enforced strictly at the server serialization boundary across SSR HTML, JSON-LD, Markdown, API, and Open Graph images.
-- **AI Resume & Project Card Studio**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (`GEMINI_API_KEY` or `OPENAI_API_KEY`, with a deterministic heuristic parser fallback for messy resumes when offline), live side-by-side card preview, and full manual editing before publishing.
+- **AI Resume & Project Card Studio**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (`GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENAI_API_KEY`, with a deterministic heuristic parser fallback for messy resumes when offline), live side-by-side card preview, and full manual editing before publishing.
 - **Featured Buildemics Researchers**: Alumni who completed a 1-on-1 PhD-mentored programme receive the **Buildemics Researcher** badge and always sort first. Includes an `/admin` panel to toggle researcher badges and mentor metadata.
 - **Hybrid Semantic & Structured Search**: Natural-language search (e.g., `"students who did climate research"`), concept expansion + optional vector embeddings, plus Grade (6–12), Subject, Skill, and Researcher filters.
 - **LLM-Indexable Architecture**:
@@ -30,7 +30,7 @@ Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma
    ```bash
    npm install
    ```
-2. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `AUTH_SECRET`, and optionally `GEMINI_API_KEY` or `OPENAI_API_KEY`:
+2. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `AUTH_SECRET`, and `GROQ_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`):
    ```bash
    cp .env.example .env
    ```
@@ -47,6 +47,6 @@ Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma
 ## Deploying to Vercel
 
 1. Connect your GitHub repo to Vercel and attach a PostgreSQL database (Neon, Supabase, or Vercel Postgres).
-2. Set `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `GEMINI_API_KEY` (or `OPENAI_API_KEY`) in Vercel Environment Variables.
+2. Set `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `GROQ_API_KEY` (or `GEMINI_API_KEY` / `OPENAI_API_KEY`) in Vercel Environment Variables.
 3. Build command: `npm run build` (runs `prisma generate && next build`).
 4. Run `npx prisma db push` once against your production database (the app also auto-seeds the 10 sample student profiles on first boot if the database is empty).
