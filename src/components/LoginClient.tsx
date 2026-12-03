@@ -12,14 +12,57 @@ import {
   User,
 } from "lucide-react";
 
-export function LoginClient({ initialMode }: { initialMode: "login" | "register" }) {
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  google_not_configured:
+    "Google Sign-In needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in environment variables. You can sign in with email or Demo access below.",
+  google_cancelled: "Google sign-in was cancelled.",
+  google_state_mismatch: "Security check expired. Please try Google sign-in again.",
+  google_unverified_email:
+    "Your Google account email must be verified to sign in.",
+  google_token_failed: "Could not complete Google authentication. Please try again.",
+  google_userinfo_failed: "Unable to read your Google profile info.",
+  google_auth_failed: "Google sign-in failed. Please try again.",
+};
+
+function GoogleLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+      />
+    </svg>
+  );
+}
+
+export function LoginClient({
+  initialMode,
+  initialError,
+}: {
+  initialMode: "login" | "register";
+  initialError?: string;
+}) {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    initialError ? OAUTH_ERROR_MESSAGES[initialError] || "Sign-in failed." : ""
+  );
 
   async function submitAuth(
     targetMode: "login" | "register",
@@ -70,13 +113,33 @@ export function LoginClient({ initialMode }: { initialMode: "login" | "register"
           </h1>
           <p className="text-sm text-ink/65 mt-1">
             {mode === "login"
-              ? "Sign in to manage consent, upload your resume, and edit your card."
-              : "Sign up to turn your resume or projects into a public profile card."}
+              ? "Sign in with Google or email to manage consent and edit your card."
+              : "Sign up with Google or email to turn your resume into a profile card."}
           </p>
         </div>
 
+        {/* Google OAuth Button */}
+        <a
+          href="/api/auth/google"
+          className="w-full py-3 px-4 rounded-full border border-slate-200 bg-white hover:bg-chalk/70 hover:border-slate-300 transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold text-ink shadow-2xs"
+        >
+          <GoogleLogo />
+          <span>Continue with Google</span>
+        </a>
+
+        <div className="relative my-5">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-slate-200" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-white px-3 text-ink/45 font-medium">
+              or with email
+            </span>
+          </div>
+        </div>
+
         {/* Mode Switch */}
-        <div className="grid grid-cols-2 p-1 rounded-2xl bg-chalk mb-6">
+        <div className="grid grid-cols-2 p-1 rounded-2xl bg-chalk mb-5">
           <button
             type="button"
             onClick={() => {

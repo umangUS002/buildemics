@@ -32,6 +32,16 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!user.passwordHash) {
+      return NextResponse.json(
+        {
+          error:
+            "This account uses Google Sign-In. Click 'Continue with Google' above.",
+        },
+        { status: 400 }
+      );
+    }
+
     const isValid = await verifyPassword(parsed.data.password, user.passwordHash);
     if (!isValid) {
       return NextResponse.json(

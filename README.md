@@ -6,7 +6,7 @@ Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma
 
 ## Key Features
 
-- **Consent-First & Granular Privacy**: Explicit opt-in (*"Show my profile in the Buildemics public directory"*) plus per-field toggles (`showSchool`, `showGrade`, `showEmail`, `showLinks`) enforced strictly at the server serialization boundary across SSR HTML, JSON-LD, Markdown, API, and Open Graph images.
+- **Auth, Consent & Granular Privacy**: Email/password sign-up & login, Google OAuth 2.0 (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`), plus one-click evaluator demo accounts. Explicit opt-in (*"Show my profile in the Buildemics public directory"*) and per-field toggles (`showSchool`, `showGrade`, `showEmail`, `showLinks`) are enforced strictly at the server serialization boundary across SSR HTML, JSON-LD, Markdown, API, and Open Graph images.
 - **AI Resume & Project Card Studio**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (`GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENAI_API_KEY`, with a deterministic heuristic parser fallback for messy resumes when offline), live side-by-side card preview, and full manual editing before publishing.
 - **Featured Buildemics Researchers**: Alumni who completed a 1-on-1 PhD-mentored programme receive the **Buildemics Researcher** badge and always sort first. Includes an `/admin` panel to toggle researcher badges and mentor metadata.
 - **Hybrid Semantic & Structured Search**: Natural-language search (e.g., `"students who did climate research"`), concept expansion + optional vector embeddings, plus Grade (6–12), Subject, Skill, and Researcher filters.

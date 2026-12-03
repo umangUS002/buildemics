@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; error?: string }>;
 }) {
   const [user, resolvedSearchParams] = await Promise.all([
     getSessionUser(),
@@ -27,7 +27,10 @@ export default async function LoginPage({
     <div className="min-h-screen flex flex-col bg-chalk">
       <Navbar user={null} />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <LoginClient initialMode={initialMode} />
+        <LoginClient
+          initialMode={initialMode}
+          initialError={resolvedSearchParams.error}
+        />
       </main>
       <Footer />
     </div>
