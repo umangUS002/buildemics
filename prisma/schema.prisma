@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  name         String
+  role         UserRole        @default(STUDENT)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  profile      StudentProfile?
+}
+
+model StudentProfile {
+  id                     String    @id @default(cuid())
+  userId                 String    @unique
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                   String    @unique
+  fullName               String
+  school                 String?
+  grade                  Int?
+  location               String?
+  headline               String
+  bio                    String
+  subjects               String[]  @default([])
+  skills                 String[]  @default([])
+  links                  Json      @default("[]")
+  projects               Project[]
+
+  // Featured Buildemics alumni status
+  isBuildemicsResearcher Boolean   @default(false)
+  researchProgramCohort  String?
+  mentorName             String?
+  mentorTopic            String?
+
+  // Explicit opt-in consent and per-field privacy controls
+  isPublicConsent        Boolean   @default(false)
+  consentGivenAt         DateTime?
+  showSchool             Boolean   @default(true)
+  showGrade              Boolean   @default(true)
+  showEmail              Boolean   @default(false)
+  showLinks              Boolean   @default(true)
+
+  // Private AI extraction context & search indexing
+  rawResumeText          String?
+  rawProjectNotes        String?
+  aiExtractionSource     String?
+  embeddingVector        Float[]   @default([])
+  searchDocument         String?
+
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([isPublicConsent, isBuildemicsResearcher])
+  @@index([grade])
+}
+
+model Project {
+  id                  String         @id @default(cuid())
+  profileId           String
+  profile             StudentProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title               String
+  summary             String
+  outcomes            String?
+  role                String?
+  year                String?
+  url                 String?
+  tags                String[]       @default([])
+  isBuildemicsProject Boolean        @default(false)
+  sortOrder           Int            @default(0)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  @@index([profileId])
+}

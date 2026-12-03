@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buildemics Student Public Directory
 
-## Getting Started
+A consent-first, LLM-indexable public directory where school students (Grades 6–12) log in, opt in to share their profile, upload a resume (PDF) or project notes/files, and let AI turn them into a structured, editable profile card.
 
-First, run the development server:
+Built with **React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Prisma, and PostgreSQL**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Consent-First & Granular Privacy**: Explicit opt-in (*"Show my profile in the Buildemics public directory"*) plus per-field toggles (`showSchool`, `showGrade`, `showEmail`, `showLinks`) enforced strictly at the server serialization boundary across SSR HTML, JSON-LD, Markdown, API, and Open Graph images.
+- **AI Resume & Project Card Studio**: Server-side PDF text extraction (`unpdf`) + structured LLM extraction (`GEMINI_API_KEY` or `OPENAI_API_KEY`, with a deterministic heuristic parser fallback for messy resumes when offline), live side-by-side card preview, and full manual editing before publishing.
+- **Featured Buildemics Researchers**: Alumni who completed a 1-on-1 PhD-mentored programme receive the **Buildemics Researcher** badge and always sort first. Includes an `/admin` panel to toggle researcher badges and mentor metadata.
+- **Hybrid Semantic & Structured Search**: Natural-language search (e.g., `"students who did climate research"`), concept expansion + optional vector embeddings, plus Grade (6–12), Subject, Skill, and Researcher filters.
+- **LLM-Indexable Architecture**:
+  - Server-rendered HTML on `/` and `/students/[slug]` with clean canonical URLs
+  - `schema.org` `Person` + `CreativeWork` + `EducationalOrganization` JSON-LD on every profile, and `CollectionPage` + `ItemList` on `/`
+  - Dynamic `/sitemap.xml` and AI-friendly `/robots.txt` (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`)
+  - `/llms.txt` directory index & `/llms-full.txt` complete Markdown corpus
+  - Per-profile `/students/[slug].md` (plus `Accept: text/markdown` content negotiation via `src/proxy.ts`) and `/students/[slug]/data.json`
+  - Dynamic per-profile Open Graph preview images (`/students/[slug]/opengraph-image`) and Share / Copy AI Citation actions
+  - `/for-ai` inspection page
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Accounts (Pre-Seeded)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Demo Student**: `student@buildemics.org` / `Buildemics2026!`
+- **Demo Admin**: `admin@buildemics.org` / `AdminBuildemics2026!`
 
-## Learn More
+## Local Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `AUTH_SECRET`, and optionally `GEMINI_API_KEY` or `OPENAI_API_KEY`:
+   ```bash
+   cp .env.example .env
+   ```
+3. Push the Prisma schema and seed 10 realistic student profiles:
+   ```bash
+   npx prisma db push
+   npm run db:seed
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Connect your GitHub repo to Vercel and attach a PostgreSQL database (Neon, Supabase, or Vercel Postgres).
+2. Set `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and `GEMINI_API_KEY` (or `OPENAI_API_KEY`) in Vercel Environment Variables.
+3. Build command: `npm run build` (runs `prisma generate && next build`).
+4. Run `npx prisma db push` once against your production database (the app also auto-seeds the 10 sample student profiles on first boot if the database is empty).
